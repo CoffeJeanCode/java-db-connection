@@ -5,12 +5,12 @@ import java.util.List;
 import java.util.Scanner;
 
 public class Main {
-    private static MusicaDAO musicaDAO = new MusicaDAO();
+    private static RopaDAO ropaDAO = new RopaDAO();
     private static Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
         try {
-            musicaDAO.crearTabla();
+            ropaDAO.crearTabla();
             mostrarMenu();
         } catch (SQLException e) {
             System.out.println("Error al conectar con la base de datos: " + e.getMessage());
@@ -20,13 +20,13 @@ public class Main {
     private static void mostrarMenu() {
         while (true) {
             System.out.println("\n╔════════════════════════════════════╗");
-            System.out.println("║    SISTEMA DE GESTIÓN DE MÚSICA    ║");
+            System.out.println("║    SISTEMA DE GESTIÓN DE ROPA      ║");
             System.out.println("╚════════════════════════════════════╝");
-            System.out.println("1. Agregar canción");
-            System.out.println("2. Listar todas las canciones");
-            System.out.println("3. Buscar canción por ID");
-            System.out.println("4. Actualizar canción");
-            System.out.println("5. Eliminar canción");
+            System.out.println("1. Agregar prenda");
+            System.out.println("2. Listar todas las prendas");
+            System.out.println("3. Buscar prenda por ID");
+            System.out.println("4. Actualizar prenda");
+            System.out.println("5. Eliminar prenda");
             System.out.println("6. Salir");
             System.out.print("\nSeleccione una opción: ");
 
@@ -35,19 +35,19 @@ public class Main {
             try {
                 switch (opcion) {
                     case 1:
-                        agregarCancion();
+                        agregarPrenda();
                         break;
                     case 2:
-                        listarCanciones();
+                        listarPrendas();
                         break;
                     case 3:
-                        buscarCancion();
+                        buscarPrenda();
                         break;
                     case 4:
-                        actualizarCancion();
+                        actualizarPrenda();
                         break;
                     case 5:
-                        eliminarCancion();
+                        eliminarPrenda();
                         break;
                     case 6:
                         System.out.println("\n¡Hasta pronto!");
@@ -61,103 +61,110 @@ public class Main {
         }
     }
 
-    private static void agregarCancion() throws SQLException {
-        System.out.println("\n--- AGREGAR CANCIÓN ---");
-        System.out.print("Título: ");
-        String titulo = scanner.nextLine();
-        System.out.print("Artista: ");
-        String artista = scanner.nextLine();
-        System.out.print("Álbum: ");
-        String album = scanner.nextLine();
-        System.out.print("Año: ");
-        int anio = leerEntero();
+    private static void agregarPrenda() throws SQLException {
+        System.out.println("\n--- AGREGAR PRENDA ---");
+        System.out.print("Tipo (ej: Camisa, Pantalón, Vestido): ");
+        String tipo = scanner.nextLine();
+        System.out.print("Marca: ");
+        String marca = scanner.nextLine();
+        System.out.print("Talla (ej: S, M, L, XL): ");
+        String talla = scanner.nextLine();
+        System.out.print("Color: ");
+        String color = scanner.nextLine();
+        System.out.print("Precio: $");
+        double precio = leerDecimal();
 
-        Musica musica = new Musica();
-        musica.setTitulo(titulo);
-        musica.setArtista(artista);
-        musica.setAlbum(album);
-        musica.setAnio(anio);
+        Ropa ropa = new Ropa();
+        ropa.setTipo(tipo);
+        ropa.setMarca(marca);
+        ropa.setTalla(talla);
+        ropa.setColor(color);
+        ropa.setPrecio(precio);
 
-        musicaDAO.crear(musica);
+        ropaDAO.crear(ropa);
     }
 
-    private static void listarCanciones() throws SQLException {
-        System.out.println("\n--- LISTA DE CANCIONES ---");
-        List<Musica> lista = musicaDAO.listarTodos();
+    private static void listarPrendas() throws SQLException {
+        System.out.println("\n--- LISTA DE PRENDAS ---");
+        List<Ropa> lista = ropaDAO.listarTodos();
 
         if (lista.isEmpty()) {
-            System.out.println("No hay canciones registradas");
+            System.out.println("No hay prendas registradas");
         } else {
-            for (Musica m : lista) {
-                System.out.println(m);
+            for (Ropa r : lista) {
+                System.out.println(r);
             }
-            System.out.println("\nTotal: " + lista.size() + " canción(es)");
+            System.out.println("\nTotal: " + lista.size() + " prenda(s)");
         }
     }
 
-    private static void buscarCancion() throws SQLException {
-        System.out.println("\n--- BUSCAR CANCIÓN ---");
+    private static void buscarPrenda() throws SQLException {
+        System.out.println("\n--- BUSCAR PRENDA ---");
         System.out.print("Ingrese el ID: ");
         int id = leerEntero();
 
-        Musica musica = musicaDAO.buscarPorId(id);
-        if (musica != null) {
-            System.out.println("\n" + musica);
+        Ropa ropa = ropaDAO.buscarPorId(id);
+        if (ropa != null) {
+            System.out.println("\n" + ropa);
         } else {
-            System.out.println("No se encontró canción con ID: " + id);
+            System.out.println("No se encontró prenda con ID: " + id);
         }
     }
 
-    private static void actualizarCancion() throws SQLException {
-        System.out.println("\n--- ACTUALIZAR CANCIÓN ---");
-        System.out.print("Ingrese el ID de la canción a actualizar: ");
+    private static void actualizarPrenda() throws SQLException {
+        System.out.println("\n--- ACTUALIZAR PRENDA ---");
+        System.out.print("Ingrese el ID de la prenda a actualizar: ");
         int id = leerEntero();
 
-        Musica musica = musicaDAO.buscarPorId(id);
-        if (musica == null) {
-            System.out.println("No se encontró canción con ID: " + id);
+        Ropa ropa = ropaDAO.buscarPorId(id);
+        if (ropa == null) {
+            System.out.println("No se encontró prenda con ID: " + id);
             return;
         }
 
-        System.out.println("Canción actual: " + musica);
+        System.out.println("Prenda actual: " + ropa);
         System.out.println("\nIngrese los nuevos datos (presione Enter para mantener el valor actual):");
 
-        System.out.print("Título [" + musica.getTitulo() + "]: ");
-        String titulo = scanner.nextLine();
-        if (!titulo.isEmpty()) musica.setTitulo(titulo);
+        System.out.print("Tipo [" + ropa.getTipo() + "]: ");
+        String tipo = scanner.nextLine();
+        if (!tipo.isEmpty()) ropa.setTipo(tipo);
 
-        System.out.print("Artista [" + musica.getArtista() + "]: ");
-        String artista = scanner.nextLine();
-        if (!artista.isEmpty()) musica.setArtista(artista);
+        System.out.print("Marca [" + ropa.getMarca() + "]: ");
+        String marca = scanner.nextLine();
+        if (!marca.isEmpty()) ropa.setMarca(marca);
 
-        System.out.print("Álbum [" + musica.getAlbum() + "]: ");
-        String album = scanner.nextLine();
-        if (!album.isEmpty()) musica.setAlbum(album);
+        System.out.print("Talla [" + ropa.getTalla() + "]: ");
+        String talla = scanner.nextLine();
+        if (!talla.isEmpty()) ropa.setTalla(talla);
 
-        System.out.print("Año [" + musica.getAnio() + "]: ");
-        String anioStr = scanner.nextLine();
-        if (!anioStr.isEmpty()) musica.setAnio(Integer.parseInt(anioStr));
+        System.out.print("Color [" + ropa.getColor() + "]: ");
+        String color = scanner.nextLine();
+        if (!color.isEmpty()) ropa.setColor(color);
 
-        musicaDAO.actualizar(musica);
+        System.out.print("Precio [" + ropa.getPrecio() + "]: $");
+        String precioStr = scanner.nextLine();
+        if (!precioStr.isEmpty()) ropa.setPrecio(Double.parseDouble(precioStr));
+
+        ropaDAO.actualizar(ropa);
     }
 
-    private static void eliminarCancion() throws SQLException {
-        System.out.println("\n--- ELIMINAR CANCIÓN ---");
-        System.out.print("Ingrese el ID de la canción a eliminar: ");
+    private static void eliminarPrenda() throws SQLException {
+        System.out.println("\n--- ELIMINAR PRENDA ---");
+        System.out.print("Ingrese el ID de la prenda a eliminar: ");
         int id = leerEntero();
 
-        Musica musica = musicaDAO.buscarPorId(id);
-        if (musica != null) {
-            System.out.println("\n" + musica);
-            System.out.print("¿Está seguro de eliminar esta canción? (S/N): ");
+        Ropa ropa = ropaDAO.buscarPorId(id);
+        if (ropa != null) {
+            System.out.println("\n" + ropa);
+            System.out.print("¿Está seguro de eliminar esta prenda? (S/N): ");
             String confirmacion = scanner.nextLine();
             if (confirmacion.equalsIgnoreCase("S")) {
-                musicaDAO.eliminar(id);
+                ropaDAO.eliminar(id);
             } else {
                 System.out.println("Operación cancelada");
             }
         } else {
-            System.out.println("No se encontró canción con ID: " + id);
+            System.out.println("No se encontró prenda con ID: " + id);
         }
     }
 
@@ -168,6 +175,17 @@ public class Main {
                 return Integer.parseInt(input);
             } catch (NumberFormatException e) {
                 System.out.print("Por favor ingrese un número válido: ");
+            }
+        }
+    }
+
+    private static double leerDecimal() {
+        while (true) {
+            try {
+                String input = scanner.nextLine();
+                return Double.parseDouble(input);
+            } catch (NumberFormatException e) {
+                System.out.print("Por favor ingrese un precio válido: $");
             }
         }
     }
